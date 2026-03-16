@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Navaratna Jewellers</title>
+
+<style>
+ body{
+margin:0;
+font-family:Arial, sans-serif;
+color:white;
+
+/* CENTER THE LOGIN BOX */
+
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+
+/* FULL SCREEN JEWELLERY BACKGROUND */
+
+background-image:url("{{ url_for('static', filename='jewellery-bg.jpg') }}");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+}
+
+/* DARK OVERLAY FOR READABILITY */
+
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+z-index:-1;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:50%;
+left:50%;
+width:500px;
+height:500px;
+background-image:url("{{ url_for('static', filename='logo.png') }}");
+background-repeat:no-repeat;
+background-size:contain;
+transform:translate(-50%,-50%);
+opacity:0.05;
+z-index:-1;
+}
+
+/* Login box */
+
+.login-box{
+background:#111;
+padding:40px;
+border-radius:10px;
+width:320px;
+text-align:center;
+border:1px solid gold;
+box-shadow:0 0 15px rgba(255,215,0,0.2);
+}
+
+/* Logo */
+
+.logo img{
+width:60px;
+margin-bottom:10px;
+}
+
+.logo h1{
+color:gold;
+margin:5px 0 20px 0;
+font-size:22px;
+}
+
+/* Inputs */
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:5px;
+outline:none;
+}
+
+/* Button */
+
+button{
+width:100%;
+padding:10px;
+background:gold;
+border:none;
+font-weight:bold;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#e6c200;
+}
+
+/* Footer */
+
+.footer{
+margin-top:15px;
+font-size:12px;
+color:#aaa;
+}
+/* GOOGLE LOGIN BUTTON */
+.google-login{
+margin-top:15px;
+}
+
+.google-login a{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:10px;
+background:white;
+color:black;
+text-decoration:none;
+border-radius:6px;
+font-weight:bold;
+}
+
+.google-login a:hover{
+background:#f2f2f2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<div class="logo">
+<img src="{{ url_for('static', filename='logo.png') }}">
+<h1>Navaratna Jewellers</h1>
+</div>
+
+<div class="google-login">
+<a href="/google-login">
+<img src="https://developers.google.com/identity/images/g-logo.png" width="20">
+Login with Google
+
+</a>
+</div>
+
+
+<h3>Admin Login</h3>
+
+<form method="POST">
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="footer">
+Tumari • Sagara Taluk • Shivamogga
+</div>
+
+</div>
+
+</body>
+</html>

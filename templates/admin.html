@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | Navaratna Jewellers</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+align-items:center;
+padding:15px 30px;
+border-bottom:2px solid gold;
+}
+
+header img{
+width:45px;
+margin-right:10px;
+}
+
+header h1{
+color:gold;
+font-size:22px;
+margin:0;
+}
+
+/* ADMIN PANEL */
+
+.admin-box{
+width:420px;
+margin:80px auto;
+background:#111;
+padding:35px;
+border-radius:10px;
+border:1px solid gold;
+text-align:center;
+box-shadow:0 0 15px rgba(255,215,0,0.25);
+}
+
+.admin-box h2{
+color:gold;
+margin-bottom:10px;
+}
+
+.admin-box p{
+color:#ccc;
+margin-bottom:25px;
+}
+
+/* FORM */
+
+<style>
+
+/* FORM INPUTS */
+
+input[type="file"]{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:5px;
+border:none;
+}
+
+/* CINEMATIC DROPDOWN STYLE */
+
+select{
+width:100%;
+padding:12px;
+margin:15px 0;
+border-radius:8px;
+border:2px solid gold;
+background:#0b0b0b;
+color:gold;
+font-size:16px;
+font-weight:bold;
+outline:none;
+cursor:pointer;
+appearance:none;
+box-shadow:0 0 10px rgba(255,215,0,0.25);
+transition:0.3s;
+}
+
+select:hover{
+box-shadow:0 0 18px gold;
+}
+
+select option{
+background:black;
+color:gold;
+font-weight:bold;
+padding:10px;
+}
+
+</style>
+
+/* WATERMARK */
+
+body::before{
+content:"";
+position:fixed;
+top:50%;
+left:50%;
+width:500px;
+height:500px;
+background-image:url("{{ url_for('static', filename='logo.png') }}");
+background-repeat:no-repeat;
+background-size:contain;
+transform:translate(-50%,-50%);
+opacity:0.05;
+z-index:-1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<img src="{{ url_for('static', filename='logo.png') }}">
+<h1>Navaratna Jewellers</h1>
+</header>
+
+<div class="admin-box">
+
+<h2>Welcome Admin</h2>
+<p>Upload new jewellery designs for customers</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<select name="category">
+<option value="rings">Gold Rings</option>
+<option value="bangles">Gold Bangles</option>
+<option value="chains">Gold Chains</option>
+<option value="earrings">Gold Earrings</option>
+<option value="bridal">Bridal Jewellery</option>
+<option value="pendants">Gold Pendants</option>
+</select>
+
+<input type="file" name="image" required>
+
+<button type="submit">Upload Jewellery</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
