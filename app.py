@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
 import os
-
+import time
 from authlib.integrations.flask_client import OAuth
 
 app = Flask(__name__)
@@ -12,7 +12,6 @@ UPLOAD_FOLDER = "static/uploads"
 # -------------------------------
 # GOOGLE AUTH SETUP
 # -------------------------------
-
 oauth = OAuth(app)
 
 google = oauth.register(
@@ -20,28 +19,23 @@ google = oauth.register(
     client_id='YOUR_GOOGLE_CLIENT_ID',
     client_secret='YOUR_GOOGLE_CLIENT_SECRET',
     server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
-    client_kwargs={
-        'scope': 'openid email profile'
-    }
+    client_kwargs={'scope': 'openid email profile'}
 )
 
 # -------------------------------
 # HOME PAGE
 # -------------------------------
-
 @app.route("/")
 def home():
     return render_template("index.html")
 
 # -------------------------------
-# NORMAL LOGIN
+# LOGIN
 # -------------------------------
-
-@app.route("/login", methods=["GET","POST"])
+@app.route("/login", methods=["GET", "POST"])
 def login():
 
     if request.method == "POST":
-
         username = request.form["username"]
         password = request.form["password"]
 
@@ -50,7 +44,7 @@ def login():
 
         cursor.execute(
             "SELECT * FROM users WHERE username=? AND password=?",
-            (username,password)
+            (username, password)
         )
 
         user = cursor.fetchone()
@@ -63,63 +57,69 @@ def login():
     return render_template("login.html")
 
 # -------------------------------
-# GOOGLE LOGIN
-# -------------------------------
-
-@app.route("/google-login")
-def google_login():
-    redirect_uri = url_for("google_callback", _external=True)
-    return google.authorize_redirect(redirect_uri)
-
-# -------------------------------
-# GOOGLE CALLBACK
-# -------------------------------
-
-@app.route("/google-callback")
-def google_callback():
-
-    token = google.authorize_access_token()
-    user = google.parse_id_token(token)
-
-    session["user"] = user["email"]
-
-    return redirect("/admin")
-
-# -------------------------------
 # ADMIN PANEL
 # -------------------------------
-
-@app.route("/admin", methods=["GET","POST"])
+@app.route("/admin", methods=["GET", "POST"])
 def admin():
 
-    if "user" not in session:
+    if session.get("user") != "admin":
         return redirect("/login")
 
-    if request.method == "POST":
+    conn = sqlite3.connect("database.db")
+    cursor = conn.cursor()
 
+    if request.method == "POST":
         file = request.files["image"]
         category = request.form["category"]
 
-        path = os.path.join(UPLOAD_FOLDER, category, file.filename)
-        file.save(path)
+        folder_path = os.path.join(UPLOAD_FOLDER, category)
+        os.makedirs(folder_path, exist_ok=True)
 
-        conn = sqlite3.connect("database.db")
-        cursor = conn.cursor()
+        filename = str(int(time.time())) + "_" + file.filename
+        file.save(os.path.join(folder_path, filename))
 
         cursor.execute(
-            "INSERT INTO images(filename,category) VALUES (?,?)",
-            (file.filename,category)
+            "INSERT INTO images(filename, category) VALUES (?, ?)",
+            (filename, category)
         )
 
         conn.commit()
         conn.close()
 
+        # ✅ redirect to admin category page
+        return redirect(f"/admin/category/{category}")
+
     return render_template("admin.html")
 
 # -------------------------------
-# CATEGORY PAGE
+# ADMIN CATEGORY PAGE
 # -------------------------------
+@app.route("/admin/category/<name>")
+def admin_category(name):
 
+    if session.get("user") != "admin":
+        return redirect("/login")
+
+    conn = sqlite3.connect("database.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT id, filename FROM images WHERE category=?",
+        (name,)
+    )
+
+    images = cursor.fetchall()
+    conn.close()
+
+    return render_template(
+        "admin_category.html",
+        images=images,
+        category=name
+    )
+
+# -------------------------------
+# CUSTOMER CATEGORY PAGE
+# -------------------------------
 @app.route("/category/<name>")
 def category(name):
 
@@ -127,7 +127,7 @@ def category(name):
     cursor = conn.cursor()
 
     cursor.execute(
-        "SELECT filename FROM images WHERE category=?",
+        "SELECT id, filename FROM images WHERE category=?",
         (name,)
     )
 
@@ -141,8 +141,38 @@ def category(name):
     )
 
 # -------------------------------
+# DELETE IMAGE (ADMIN ONLY)
+# -------------------------------
+@app.route("/delete/<int:image_id>", methods=["POST"])
+def delete_image(image_id):
+
+    if session.get("user") != "admin":
+        return "Unauthorized", 403
+
+    conn = sqlite3.connect("database.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT filename, category FROM images WHERE id=?",
+        (image_id,)
+    )
+    image = cursor.fetchone()
+
+    if image:
+        filename, category = image
+        path = os.path.join(UPLOAD_FOLDER, category, filename)
+
+        if os.path.exists(path):
+            os.remove(path)
+
+        cursor.execute("DELETE FROM images WHERE id=?", (image_id,))
+        conn.commit()
+
+    conn.close()
+    return redirect(request.referrer or "/admin")
+
+# -------------------------------
 # RUN APP
 # -------------------------------
-
 if __name__ == "__main__":
     app.run(debug=True)

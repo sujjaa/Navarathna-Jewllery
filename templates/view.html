@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Image</title>
+    <style>
+        body{
+            margin:0;
+            background:black;
+            text-align:center;
+            color:white;
+        }
+
+        img{
+            max-width:90%;
+            max-height:80vh;
+            margin-top:20px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 20px;
+            background:gold;
+            color:black;
+            text-decoration:none;
+            border-radius:5px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<a href="/category/{{ category }}" class="back-btn">⬅ Back to Catalog</a>
+
+<br>
+
+<img src="{{ url_for('static', filename='uploads/' + category + '/' + filename) }}">
+
+</body>
+</html>

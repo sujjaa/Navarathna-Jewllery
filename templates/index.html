@@ -134,7 +134,44 @@ border-radius:30px;
 text-decoration:none;
 font-weight:bold;
 }
+.contact-container{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:50px;
+margin-top:30px;
+}
 
+/* IMAGE */
+.owner img{
+width:220px;
+height:220px;
+object-fit:cover;
+border-radius:50%;
+border:3px solid gold;
+}
+
+/* TEXT */
+.contact-info{
+font-size:20px;
+text-align:center;
+max-width:400px;
+}
+
+/* MAP FULL WIDTH */
+.map{
+margin-top:30px;
+width:100%;
+display:flex;
+justify-content:center;
+}
+
+.map iframe{
+width:80%;
+height:300px;
+border:0;
+border-radius:10px;
+}
 /* FOOTER */
 
 footer{
@@ -192,42 +229,42 @@ Our goal is to provide high-quality workmanship, trusted service, and complete c
 
 <div class="item">
 <a href="/category/rings">
-<img src="{{ url_for('static', filename='ring.jpg') }}">
+<img src="{{ url_for('static', filename='uploads/rings/ring.jpg') }}">
 <p style="font-size:22px;">Gold Rings</p>
 </a>
 </div>
 
 <div class="item">
 <a href="/category/bangles">
-<img src="{{ url_for('static', filename='bangle.jpg') }}">
+<img src="{{ url_for('static', filename='uploads/bangles/bangle.jpg') }}">
 <p style="font-size:22px;">Gold Bangles</p>
 </a>
 </div>
 
 <div class="item">
 <a href="/category/chains">
-<img src="{{ url_for('static', filename='chain.jpg') }}">
+<img src="{{ url_for('static', filename='uploads/chains/chain.jpg') }}">
 <p style="font-size:22px;">Gold Chains</p>
 </a>
 </div>
 
 <div class="item">
 <a href="/category/earrings">
-<img src="{{ url_for('static', filename='earring.jpg') }}">
+<img src="{{ url_for('static', filename='uploads/earrings/earring.jpg') }}">
 <p style="font-size:22px;">Gold Earrings</p>
 </a>
 </div>
 
 <div class="item">
 <a href="/category/bridal">
-<img src="{{ url_for('static', filename='bridal.jpg') }}">
+<img src="{{ url_for('static', filename='uploads/bridal/bridal.jpg') }}">
 <p style="font-size:22px;">Bridal Jewellery</p>
 </a>
 </div>
 
 <div class="item">
 <a href="/category/pendants">
-<img src="{{ url_for('static', filename='pendant.jpg') }}">
+<img src="{{ url_for('static', filename='uploads/pendants/pendant.jpg') }}">
 <p style="font-size:22px;">Gold Pendants</p>
 </a>
 
@@ -239,22 +276,41 @@ Our goal is to provide high-quality workmanship, trusted service, and complete c
 
 <h2>Contact Us</h2>
 
-<p style="font-size:22px;">
-Vinayk H.K<br>
-Navaratna Jewellers<br>
-Tumari, Sagara Taluk<br>
-Shivamogga District, Karnataka
-</p>
+<div class="contact-container">
 
-<p style="font-size:22px;">Phone: +91 9900066667</p>
+    <!-- LEFT: Owner Image -->
+    <div class="owner">
+        <img src="{{ url_for('static', filename='owner.jpg') }}" alt="Owner">
+    </div>
 
+    <!-- RIGHT: Contact Info -->
+    <div class="contact-info">
+
+    <p style="color:gold; font-weight:bold;">
+        Owner - Vinayk H.K
+    </p>
+
+    <p>
+        Navaratna Jewellers<br>
+        Tumari, Sagara Taluk<br>
+        Shivamogga District, Karnataka
+    </p>
+
+    <p>Phone: +91 9900066667</p>
+
+</div>
+
+</div>
+
+<!-- MAP BELOW -->
+<div class="map">
 <iframe
 width="100%"
 height="300"
-frameborder="0"
-style="border:0"
+style="border:0;"
 src="https://www.google.com/maps?q=Tumari,Sagara,Karnataka&output=embed">
 </iframe>
+</div>
 
 </section>
 
